@@ -31,9 +31,9 @@ python3 setup.py develop
 此外,记得将这几项也改成与你数据集相匹配的数目
 ```python
         #我们将类别和颜色解耦以增大数据集数量,类别数*颜色数=总分类数
-        self.num_classes = 8    #类别类型
-        self.num_colors = 4     #颜色类型
-        self.num_apexes = 4     #目标关键点数量
+        self.num_classes = 8    #类别类型数
+        self.num_colors = 4     #颜色类型数
+        self.num_apexes = 4     #目标关键点数量数
 ```
 # 3.训练
 ```bash
