@@ -88,3 +88,8 @@ COCO_CLASSES = (
 ```bash
 python tools/demo.py video --path /home/rangeronmars/RM/Demo/TUP-AutoAim-NN-Demo/sample01.mp4 -n shufflev2-PAFPN --fp16 --conf 0.7 --device gpu
 ```
+# 5.导出
+目前仅支持导出onnx格式,如需其他格式请自行修改.
+```bash
+python tools/export_onnx.py -n nano-poly
+```
