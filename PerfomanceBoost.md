@@ -16,7 +16,7 @@
 `访存量(MACs)`: 这个指标代表着网络所需要进行的内存交换总量.(有点类似空间复杂度)
 # 2.平台性能
 说到平台性能,那自然是大就是好,多就是美(
-一般我们对比平台性能主要采用的是`FLOPS`指标(注意大小写).
+一般我们对比平台性能主要采用的是`FLOPS`指标(注意大小写,含义不同).
 **一般是指FP32精度下测得的值,谨防奸商用FP16或者INT8下测得的值来偷梁换柱哦**
 以下是一些典型平台的FLOPS值,以供参考
 
@@ -58,6 +58,8 @@ INT8精度在Pytorch中不像FP16的使用那般方便,但如果有需要也可�
 ### 4.2.2 BN与Conv合并
 这个不多说,现在一般的目标检测导出都会自动合并.
 # 5.参考文献:
-[1][手把手建立Roofline模型（CPU）](https://www.cnblogs.com/pcdack/p/16025697.html)
-[2][凭什么 31x31 大小卷积核的耗时可以和 9x9 卷积差不多？| 文末附 meetup 回顾](https://zhuanlan.zhihu.com/p/479182218)
-[3][ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design](https://arxiv.org/abs/1807.11164)
+[1][手把手建立Roofline模型（CPU）](https://www.cnblogs.com/pcdack/p/16025697.html)  
+
+[2][凭什么 31x31 大小卷积核的耗时可以和 9x9 卷积差不多？| 文末附 meetup 回顾](https://zhuanlan.zhihu.com/p/479182218) 
+ 
+[3][ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design](https://arxiv.org/abs/1807.11164)  
