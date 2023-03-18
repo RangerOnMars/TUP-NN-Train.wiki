@@ -67,7 +67,8 @@ $ReLU(x) = max(0, x)$
 经典，一个简洁的不能再简洁的斜坡函数，不少平台对该算子有针对性的优化，可以一试。
 
 #### 4.2.3.2 Hardswish
-$Hardswish(x) = x\frac{ReLU6(X+3)}{6}$
+$Hardswish(x) = x\frac{ReLU6(X+3)}{6}$  
+
 ![Hardswish](images/Hardswish.png)
 提出于MobileNetV3,对SiLU函数进行了量化。速度比SiLU快到不知道哪里去了，且精度几乎没有下降。
 
