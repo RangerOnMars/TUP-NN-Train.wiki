@@ -69,7 +69,8 @@ $ReLU(x) = max(0, x)$
 #### 4.2.3.2 Hardswish
 $Hardswish(x) = x\frac{ReLU6(X+3)}{6}$  
 
-![Hardswish](images/Hardswish.png)
+![Hardswish](images/Hardswish.png)  
+
 提出于MobileNetV3,对SiLU函数进行了量化。速度比SiLU快到不知道哪里去了，且精度几乎没有下降。
 
 
