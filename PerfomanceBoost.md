@@ -57,9 +57,27 @@ INT8精度在Pytorch中不像FP16的使用那般方便,但如果有需要也可�
 设置网络宽度时,要注意设备流处理器数量最好可以将通道数整除,不要用一些稀奇古怪的数字X(.
 ### 4.2.2 BN与Conv合并
 这个不多说,现在一般的目标检测导出都会自动合并.
+
+## 4.2.3 Element-Wise操作
+这个非常重要，具体可以参考ShuffleNetV2论文里的说法，对于边缘计算设备来说**尤其重要！！**
+一个典型就是激活函数，下面是个人推荐:
+### 4.2.3.1 ReLU: 
+$ReLU(x) = max(0, x)$
+![ReLU](images/ReLU.webp)
+经典，一个简洁的不能再简洁的斜坡函数，不少平台对该算子有针对性的优化，可以一试。
+
+### 4.2.3.2 Hardswish: 
+$Hardswish(x) = x\frac{ReLU6(X+3)}{6}$
+![Hardswish](images/Hardswish.png)
+提出于MobileNetV3,对SiLU函数进行了量化。速度比SiLU快到不知道哪里去了，且精度几乎没有下降。
+
+
+笔者在NUC10上测试时，仅仅通过将SiLU更换为Hardswish,便取得了**5**%的性能提升（13.7ms --> 13ms）。
 # 5.参考文献:
 [1][手把手建立Roofline模型（CPU）](https://www.cnblogs.com/pcdack/p/16025697.html)  
 
 [2][凭什么 31x31 大小卷积核的耗时可以和 9x9 卷积差不多？| 文末附 meetup 回顾](https://zhuanlan.zhihu.com/p/479182218) 
  
 [3][ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design](https://arxiv.org/abs/1807.11164)  
+
+[4][Searching for MobileNetV3](https://arxiv.org/abs/1905.02244)
